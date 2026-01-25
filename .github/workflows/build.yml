@@ -156,6 +156,111 @@ jobs:
         env:
           PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
 
+      - name: Build libwebp
+        run: |
+          cd $BUILD_DIR
+          git clone --depth 1 https://chromium.googlesource.com/webm/libwebp
+          cd libwebp
+          ./autogen.sh
+          ./configure --prefix=$INSTALL_DIR \
+                      --enable-static \
+                      --disable-shared \
+                      --with-pic \
+                      --disable-libwebpdemux \
+                      --disable-sdl \
+                      --disable-gl \
+                      --disable-png \
+                      --disable-jpeg \
+                      --disable-tiff \
+                      --disable-gif
+          make -j$(sysctl -n hw.ncpu)
+          make install
+        env:
+          PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
+
+      - name: Build libogg
+        run: |
+          cd $BUILD_DIR
+          curl -L -o libogg-1.3.5.tar.gz https://downloads.xiph.org/releases/ogg/libogg-1.3.5.tar.gz
+          tar -xzf libogg-1.3.5.tar.gz
+          cd libogg-1.3.5
+          ./configure --prefix=$INSTALL_DIR \
+                      --enable-static \
+                      --disable-shared \
+                      --with-pic
+          make -j$(sysctl -n hw.ncpu)
+          make install
+        env:
+          PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
+
+      - name: Build libvorbis
+        run: |
+          cd $BUILD_DIR
+          curl -L -o libvorbis-1.3.7.tar.gz https://downloads.xiph.org/releases/vorbis/libvorbis-1.3.7.tar.gz
+          tar -xzf libvorbis-1.3.7.tar.gz
+          cd libvorbis-1.3.7
+          ./configure --prefix=$INSTALL_DIR \
+                      --enable-static \
+                      --disable-shared \
+                      --with-pic \
+                      --with-ogg=$INSTALL_DIR
+          make -j$(sysctl -n hw.ncpu)
+          make install
+        env:
+          PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
+
+      - name: Build freetype
+        run: |
+          cd $BUILD_DIR
+          curl -L -o freetype-2.13.2.tar.gz https://downloads.sourceforge.net/project/freetype/freetype2/2.13.2/freetype-2.13.2.tar.gz
+          tar -xzf freetype-2.13.2.tar.gz
+          cd freetype-2.13.2
+          ./configure --prefix=$INSTALL_DIR \
+                      --enable-static \
+                      --disable-shared \
+                      --with-pic \
+                      --without-harfbuzz \
+                      --without-bzip2 \
+                      --without-png \
+                      --without-brotli
+          make -j$(sysctl -n hw.ncpu)
+          make install
+        env:
+          PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
+
+      - name: Build fribidi
+        run: |
+          cd $BUILD_DIR
+          curl -L -o fribidi-1.0.13.tar.xz https://github.com/fribidi/fribidi/releases/download/v1.0.13/fribidi-1.0.13.tar.xz
+          tar -xf fribidi-1.0.13.tar.xz
+          cd fribidi-1.0.13
+          ./configure --prefix=$INSTALL_DIR \
+                      --enable-static \
+                      --disable-shared \
+                      --with-pic
+          make -j$(sysctl -n hw.ncpu)
+          make install
+        env:
+          PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
+
+      - name: Build libass
+        run: |
+          cd $BUILD_DIR
+          curl -L -o libass-0.17.1.tar.gz https://github.com/libass/libass/releases/download/0.17.1/libass-0.17.1.tar.gz
+          tar -xzf libass-0.17.1.tar.gz
+          cd libass-0.17.1
+          ./configure --prefix=$INSTALL_DIR \
+                      --enable-static \
+                      --disable-shared \
+                      --with-pic \
+                      --disable-fontconfig \
+                      --disable-harfbuzz \
+                      --disable-require-system-font-provider
+          make -j$(sysctl -n hw.ncpu)
+          make install
+        env:
+          PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
+
       - name: Build FFmpeg
         run: |
           cd $BUILD_DIR
@@ -171,6 +276,10 @@ jobs:
           pkg-config --exists vpx && echo "vpx found" || echo "vpx NOT found"
           pkg-config --exists aom && echo "aom found" || echo "aom NOT found"
           pkg-config --exists opus && echo "opus found" || echo "opus NOT found"
+          pkg-config --exists libwebp && echo "libwebp found" || echo "libwebp NOT found"
+          pkg-config --exists vorbis && echo "vorbis found" || echo "vorbis NOT found"
+          pkg-config --exists freetype2 && echo "freetype found" || echo "freetype NOT found"
+          pkg-config --exists libass && echo "libass found" || echo "libass NOT found"
           
           git clone --depth 1 --branch ${{ env.FFMPEG_VERSION }} https://git.ffmpeg.org/ffmpeg.git ffmpeg
           cd ffmpeg
@@ -191,6 +300,11 @@ jobs:
                       --enable-libaom \
                       --enable-libopus \
                       --enable-libmp3lame \
+                      --enable-libwebp \
+                      --enable-libvorbis \
+                      --enable-libfreetype \
+                      --enable-libfribidi \
+                      --enable-libass \
                       --disable-ffplay \
                       --disable-doc \
                       --disable-autodetect
@@ -363,6 +477,111 @@ jobs:
         env:
           PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
 
+      - name: Build libwebp
+        run: |
+          cd $BUILD_DIR
+          git clone --depth 1 https://chromium.googlesource.com/webm/libwebp
+          cd libwebp
+          ./autogen.sh
+          ./configure --prefix=$INSTALL_DIR \
+                      --enable-static \
+                      --disable-shared \
+                      --with-pic \
+                      --disable-libwebpdemux \
+                      --disable-sdl \
+                      --disable-gl \
+                      --disable-png \
+                      --disable-jpeg \
+                      --disable-tiff \
+                      --disable-gif
+          make -j$(sysctl -n hw.ncpu)
+          make install
+        env:
+          PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
+
+      - name: Build libogg
+        run: |
+          cd $BUILD_DIR
+          curl -L -o libogg-1.3.5.tar.gz https://downloads.xiph.org/releases/ogg/libogg-1.3.5.tar.gz
+          tar -xzf libogg-1.3.5.tar.gz
+          cd libogg-1.3.5
+          ./configure --prefix=$INSTALL_DIR \
+                      --enable-static \
+                      --disable-shared \
+                      --with-pic
+          make -j$(sysctl -n hw.ncpu)
+          make install
+        env:
+          PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
+
+      - name: Build libvorbis
+        run: |
+          cd $BUILD_DIR
+          curl -L -o libvorbis-1.3.7.tar.gz https://downloads.xiph.org/releases/vorbis/libvorbis-1.3.7.tar.gz
+          tar -xzf libvorbis-1.3.7.tar.gz
+          cd libvorbis-1.3.7
+          ./configure --prefix=$INSTALL_DIR \
+                      --enable-static \
+                      --disable-shared \
+                      --with-pic \
+                      --with-ogg=$INSTALL_DIR
+          make -j$(sysctl -n hw.ncpu)
+          make install
+        env:
+          PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
+
+      - name: Build freetype
+        run: |
+          cd $BUILD_DIR
+          curl -L -o freetype-2.13.2.tar.gz https://downloads.sourceforge.net/project/freetype/freetype2/2.13.2/freetype-2.13.2.tar.gz
+          tar -xzf freetype-2.13.2.tar.gz
+          cd freetype-2.13.2
+          ./configure --prefix=$INSTALL_DIR \
+                      --enable-static \
+                      --disable-shared \
+                      --with-pic \
+                      --without-harfbuzz \
+                      --without-bzip2 \
+                      --without-png \
+                      --without-brotli
+          make -j$(sysctl -n hw.ncpu)
+          make install
+        env:
+          PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
+
+      - name: Build fribidi
+        run: |
+          cd $BUILD_DIR
+          curl -L -o fribidi-1.0.13.tar.xz https://github.com/fribidi/fribidi/releases/download/v1.0.13/fribidi-1.0.13.tar.xz
+          tar -xf fribidi-1.0.13.tar.xz
+          cd fribidi-1.0.13
+          ./configure --prefix=$INSTALL_DIR \
+                      --enable-static \
+                      --disable-shared \
+                      --with-pic
+          make -j$(sysctl -n hw.ncpu)
+          make install
+        env:
+          PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
+
+      - name: Build libass
+        run: |
+          cd $BUILD_DIR
+          curl -L -o libass-0.17.1.tar.gz https://github.com/libass/libass/releases/download/0.17.1/libass-0.17.1.tar.gz
+          tar -xzf libass-0.17.1.tar.gz
+          cd libass-0.17.1
+          ./configure --prefix=$INSTALL_DIR \
+                      --enable-static \
+                      --disable-shared \
+                      --with-pic \
+                      --disable-fontconfig \
+                      --disable-harfbuzz \
+                      --disable-require-system-font-provider
+          make -j$(sysctl -n hw.ncpu)
+          make install
+        env:
+          PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
+
       - name: Build FFmpeg
         run: |
           cd $BUILD_DIR
@@ -378,6 +597,10 @@ jobs:
           pkg-config --exists vpx && echo "vpx found" || echo "vpx NOT found"
           pkg-config --exists aom && echo "aom found" || echo "aom NOT found"
           pkg-config --exists opus && echo "opus found" || echo "opus NOT found"
+          pkg-config --exists libwebp && echo "libwebp found" || echo "libwebp NOT found"
+          pkg-config --exists vorbis && echo "vorbis found" || echo "vorbis NOT found"
+          pkg-config --exists freetype2 && echo "freetype found" || echo "freetype NOT found"
+          pkg-config --exists libass && echo "libass found" || echo "libass NOT found"
           
           git clone --depth 1 --branch ${{ env.FFMPEG_VERSION }} https://git.ffmpeg.org/ffmpeg.git ffmpeg
           cd ffmpeg
@@ -398,6 +621,11 @@ jobs:
                       --enable-libaom \
                       --enable-libopus \
                       --enable-libmp3lame \
+                      --enable-libwebp \
+                      --enable-libvorbis \
+                      --enable-libfreetype \
+                      --enable-libfribidi \
+                      --enable-libass \
                       --disable-ffplay \
                       --disable-doc \
                       --disable-autodetect
@@ -468,6 +696,11 @@ jobs:
             - libaom (AV1)
             - libopus (Opus audio)
             - libmp3lame (MP3 audio)
+            - libvorbis (Vorbis audio)
+            - libwebp (WebP images)
+            - libfreetype (Font rendering)
+            - libfribidi (Bidi text)
+            - libass (Subtitles)
             
             ## Usage
             These binaries are automatically downloaded by Youwee when needed.
