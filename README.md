@@ -18,6 +18,7 @@ Download from [Releases](https://github.com/vanloctech/ffmpeg-macos/releases).
 - **libvpx** - VP8/VP9 encoder
 - **libaom** - AV1 encoder
 - **libopus** - Opus audio encoder
+- **libmp3lame** - MP3 audio encoder
 
 ## Usage
 
@@ -64,3 +65,4 @@ The included codecs have their own licenses:
 - libvpx: BSD
 - libaom: BSD
 - libopus: BSD
+- libmp3lame: LGPL

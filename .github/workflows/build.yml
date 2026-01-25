@@ -139,6 +139,23 @@ jobs:
         env:
           PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
 
+      - name: Build LAME (MP3)
+        run: |
+          cd $BUILD_DIR
+          curl -L -o lame-3.100.tar.gz https://downloads.sourceforge.net/project/lame/lame/3.100/lame-3.100.tar.gz
+          tar -xzf lame-3.100.tar.gz
+          cd lame-3.100
+          ./configure --prefix=$INSTALL_DIR \
+                      --enable-static \
+                      --disable-shared \
+                      --with-pic \
+                      --disable-frontend \
+                      --disable-decoder
+          make -j$(sysctl -n hw.ncpu)
+          make install
+        env:
+          PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
+
       - name: Build FFmpeg
         run: |
           cd $BUILD_DIR
@@ -173,6 +190,7 @@ jobs:
                       --enable-libvpx \
                       --enable-libaom \
                       --enable-libopus \
+                      --enable-libmp3lame \
                       --disable-ffplay \
                       --disable-doc \
                       --disable-autodetect
@@ -328,6 +346,23 @@ jobs:
         env:
           PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
 
+      - name: Build LAME (MP3)
+        run: |
+          cd $BUILD_DIR
+          curl -L -o lame-3.100.tar.gz https://downloads.sourceforge.net/project/lame/lame/3.100/lame-3.100.tar.gz
+          tar -xzf lame-3.100.tar.gz
+          cd lame-3.100
+          ./configure --prefix=$INSTALL_DIR \
+                      --enable-static \
+                      --disable-shared \
+                      --with-pic \
+                      --disable-frontend \
+                      --disable-decoder
+          make -j$(sysctl -n hw.ncpu)
+          make install
+        env:
+          PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
+
       - name: Build FFmpeg
         run: |
           cd $BUILD_DIR
@@ -362,6 +397,7 @@ jobs:
                       --enable-libvpx \
                       --enable-libaom \
                       --enable-libopus \
+                      --enable-libmp3lame \
                       --disable-ffplay \
                       --disable-doc \
                       --disable-autodetect
@@ -431,6 +467,7 @@ jobs:
             - libvpx (VP8/VP9)
             - libaom (AV1)
             - libopus (Opus audio)
+            - libmp3lame (MP3 audio)
             
             ## Usage
             These binaries are automatically downloaded by Youwee when needed.
