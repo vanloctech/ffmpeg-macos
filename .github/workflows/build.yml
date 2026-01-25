@@ -203,7 +203,10 @@ jobs:
                       --enable-static \
                       --disable-shared \
                       --with-pic \
-                      --with-ogg=$INSTALL_DIR
+                      --with-ogg=$INSTALL_DIR \
+                      --disable-examples \
+                      --disable-oggtest
+          perl -pi -e 's/ -force_cpusubtype_ALL//g' libtool
           make -j$(sysctl -n hw.ncpu)
           make install
         env:
@@ -524,7 +527,10 @@ jobs:
                       --enable-static \
                       --disable-shared \
                       --with-pic \
-                      --with-ogg=$INSTALL_DIR
+                      --with-ogg=$INSTALL_DIR \
+                      --disable-examples \
+                      --disable-oggtest
+          perl -pi -e 's/ -force_cpusubtype_ALL//g' libtool
           make -j$(sysctl -n hw.ncpu)
           make install
         env:
