@@ -207,6 +207,7 @@ jobs:
                       --disable-examples \
                       --disable-oggtest
           perl -pi -e 's/ -force_cpusubtype_ALL//g' libtool
+          perl -pi -e 's/^noinst_PROGRAMS =.*/noinst_PROGRAMS =/g' lib/Makefile
           make -j$(sysctl -n hw.ncpu)
           make install
         env:
@@ -531,6 +532,7 @@ jobs:
                       --disable-examples \
                       --disable-oggtest
           perl -pi -e 's/ -force_cpusubtype_ALL//g' libtool
+          perl -pi -e 's/^noinst_PROGRAMS =.*/noinst_PROGRAMS =/g' lib/Makefile
           make -j$(sysctl -n hw.ncpu)
           make install
         env:
