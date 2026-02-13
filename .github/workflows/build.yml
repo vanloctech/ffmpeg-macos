@@ -301,6 +301,8 @@ jobs:
                       --enable-version3 \
                       --enable-nonfree \
                       --enable-pic \
+                      --enable-securetransport \
+                      --enable-protocol=https,tls \
                       --enable-libx264 \
                       --enable-libx265 \
                       --enable-libvpx \
@@ -626,6 +628,8 @@ jobs:
                       --enable-version3 \
                       --enable-nonfree \
                       --enable-pic \
+                      --enable-securetransport \
+                      --enable-protocol=https,tls \
                       --enable-libx264 \
                       --enable-libx265 \
                       --enable-libvpx \
