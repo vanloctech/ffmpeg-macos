@@ -179,6 +179,9 @@ jobs:
                       --disable-jpeg \
                       --disable-tiff \
                       --disable-gif
+          # libwebp HEAD can still recurse into examples even with optional image codecs disabled.
+          # FFmpeg only needs the libraries, so skip examples to avoid empty libtool archives.
+          perl -pi -e 's/ examples//g' Makefile
           make -j$(sysctl -n hw.ncpu)
           make install
         env:
@@ -527,6 +530,9 @@ jobs:
                       --disable-jpeg \
                       --disable-tiff \
                       --disable-gif
+          # libwebp HEAD can still recurse into examples even with optional image codecs disabled.
+          # FFmpeg only needs the libraries, so skip examples to avoid empty libtool archives.
+          perl -pi -e 's/ examples//g' Makefile
           make -j$(sysctl -n hw.ncpu)
           make install
         env:
