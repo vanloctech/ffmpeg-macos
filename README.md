@@ -61,6 +61,9 @@ shasum -a 256 -c ffmpeg-macos-arm64.tar.gz.sha256
 shasum -a 256 -c ffmpeg-macos-x64.tar.gz.sha256
 ```
 
+Release builds also check `ffmpeg` and `ffprobe` with `otool -L` before upload.
+Packaged binaries must only link against macOS system libraries under `/usr/lib` or `/System/Library`.
+
 ## License
 
 FFmpeg is licensed under the LGPL/GPL. See [FFmpeg License](https://ffmpeg.org/legal.html) for details.

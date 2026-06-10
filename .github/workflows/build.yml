@@ -26,6 +26,9 @@ jobs:
     env:
       BUILD_DIR: ${{ github.workspace }}/ffmpeg_build
       INSTALL_DIR: ${{ github.workspace }}/ffmpeg_install
+      # Keep pkg-config from resolving transitive Homebrew .pc files into release binaries.
+      PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
+      PKG_CONFIG_LIBDIR: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
     
     steps:
       - name: Checkout repository
@@ -331,6 +334,24 @@ jobs:
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "FFmpeg version: $VERSION"
 
+      - name: Verify portable binaries
+        run: |
+          set -o pipefail
+
+          echo "=== ffmpeg dynamic libraries ==="
+          otool -L "$INSTALL_DIR/bin/ffmpeg"
+
+          echo "=== ffprobe dynamic libraries ==="
+          otool -L "$INSTALL_DIR/bin/ffprobe"
+
+          BAD_LINKS=$(otool -L "$INSTALL_DIR/bin/ffmpeg" "$INSTALL_DIR/bin/ffprobe" \
+            | awk '/^\t/ && $1 !~ /^\/usr\/lib\// && $1 !~ /^\/System\/Library\// { print }')
+          if [ -n "$BAD_LINKS" ]; then
+            echo "::error::Packaged FFmpeg binaries must only link against macOS system libraries."
+            echo "$BAD_LINKS"
+            exit 1
+          fi
+
       - name: Package binaries
         run: |
           cd $INSTALL_DIR/bin
@@ -353,6 +374,9 @@ jobs:
     env:
       BUILD_DIR: ${{ github.workspace }}/ffmpeg_build
       INSTALL_DIR: ${{ github.workspace }}/ffmpeg_install
+      # Keep pkg-config from resolving transitive Homebrew .pc files into release binaries.
+      PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
+      PKG_CONFIG_LIBDIR: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
     
     steps:
       - name: Checkout repository
@@ -650,6 +674,24 @@ jobs:
           PKG_CONFIG_PATH: ${{ github.workspace }}/ffmpeg_install/lib/pkgconfig
           LDFLAGS: -L${{ github.workspace }}/ffmpeg_install/lib
           CFLAGS: -I${{ github.workspace }}/ffmpeg_install/include
+
+      - name: Verify portable binaries
+        run: |
+          set -o pipefail
+
+          echo "=== ffmpeg dynamic libraries ==="
+          otool -L "$INSTALL_DIR/bin/ffmpeg"
+
+          echo "=== ffprobe dynamic libraries ==="
+          otool -L "$INSTALL_DIR/bin/ffprobe"
+
+          BAD_LINKS=$(otool -L "$INSTALL_DIR/bin/ffmpeg" "$INSTALL_DIR/bin/ffprobe" \
+            | awk '/^\t/ && $1 !~ /^\/usr\/lib\// && $1 !~ /^\/System\/Library\// { print }')
+          if [ -n "$BAD_LINKS" ]; then
+            echo "::error::Packaged FFmpeg binaries must only link against macOS system libraries."
+            echo "$BAD_LINKS"
+            exit 1
+          fi
 
       - name: Package binaries
         run: |
