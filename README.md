@@ -21,6 +21,7 @@ Download from [Releases](https://github.com/vanloctech/ffmpeg-macos/releases).
 - **libmp3lame** - MP3 audio encoder
 - **libvorbis** - Vorbis audio encoder
 - **libwebp** - WebP image encoder
+- **HarfBuzz** - Text shaping for subtitle rendering
 - **libfreetype** - Font rendering
 - **libfribidi** - Unicode bidirectional text
 - **libass** - ASS/SSA subtitle rendering
@@ -76,6 +77,7 @@ The included codecs have their own licenses:
 - libmp3lame: LGPL
 - libvorbis: BSD
 - libwebp: BSD
+- HarfBuzz: MIT
 - freetype: FTL/GPL
 - fribidi: LGPL
 - libass: ISC
